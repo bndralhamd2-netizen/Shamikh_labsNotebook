@@ -40,3 +40,34 @@ test('upload failures retain the backend per-file validation details',()=>{
   assert.match(ui,/r\.result\?\.results\?\.filter\(x=>!x\.ok\)/);
   assert.match(ui,/Upload failed: '\+detail/);
 });
+
+test('navigation hides overlays away from a view and restores its unsaved form state',()=>{
+  const start=ui.indexOf('  function setView(name){');
+  const end=ui.indexOf('  window.shamikhP2SetView=setView;',start);
+  assert.ok(start>=0&&end>start,'shared view controller should be extractable');
+  const setViewSource=ui.slice(start,end);
+  const classList=initial=>{const values=new Set(initial||[]);return{add:x=>values.add(x),remove:x=>values.delete(x),contains:x=>values.has(x),toggle:(x,force)=>{const on=force===undefined?!values.has(x):force;if(on)values.add(x);else values.delete(x);return on;}}};
+  const names=['dashboard','knowledge','skills','experiments','evidence','activity','reports','settings','p2domains','p2search','p2trash','p2templates'];
+  const views=names.map(name=>({id:'view-'+name,classList:classList(name==='dashboard'?['active']:[])}));
+  const recordModal={id:'recordModal',classList:classList(['open']),unsavedTitle:'Unsaved draft'};
+  const backdrops=[recordModal];
+  const nav=names.map(name=>({dataset:{p2View:name.replace(/^p2/, '')},classList:classList()}));
+  const sidebarNav=names.map(name=>({dataset:{view:name.replace(/^p2/, '')},classList:classList()}));
+  const pageTitle={textContent:''},sidebar={classList:classList(['open'])};
+  const byId=id=>id==='sidebar'?sidebar:id==='pageTitle'?pageTitle:views.find(v=>v.id===id)||backdrops.find(v=>v.id===id);
+  const documentStub={querySelectorAll(selector){if(selector==='.modal-backdrop.open')return backdrops.filter(x=>x.classList.contains('open'));if(selector==='.view')return views;if(selector==='[data-p2-view]')return nav;if(selector==='.nav button')return sidebarNav;return[];},getElementById:byId};
+  const windowStub={scrollY:440,scrollTo({top}){this.scrollY=top;}};
+  const overlayStates=new Map(),scrollPositions=new Map();
+  const setView=new Function('document','$','window','activeViewName','overlayStates','scrollPositions','loadDomains','loadTrash','loadTemplates','requestAnimationFrame',setViewSource+';return setView;')(documentStub,id=>byId(id),windowStub,'dashboard',overlayStates,scrollPositions,()=>{},()=>{},()=>{},fn=>fn());
+  setView('domains');
+  assert.equal(recordModal.classList.contains('open'),false);
+  assert.equal(views.find(v=>v.id==='view-p2domains').classList.contains('active'),true);
+  recordModal.unsavedTitle='Unsaved draft with edits';
+  windowStub.scrollY=30;
+  setView('search');
+  assert.equal(recordModal.classList.contains('open'),false);
+  setView('dashboard');
+  assert.equal(recordModal.classList.contains('open'),true);
+  assert.equal(recordModal.unsavedTitle,'Unsaved draft with edits');
+  assert.equal(windowStub.scrollY,440);
+});
