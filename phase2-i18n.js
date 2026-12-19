@@ -2,7 +2,7 @@
   'use strict';
   var ar = {
     'SHAMIKH LABS — Knowledge & Engineering Workspace':'مختبرات شميخ — مساحة المعرفة والهندسة',
-    'SHAMIKH LABS':'مختبرات شميخ',
+    'SHAMIKH LABS':'مختبرات شميخ','SHAMIKH LABS · KNOWLEDGE ENGINEERING WORKSPACE · v5.0':'مختبرات شميخ · مساحة هندسة المعرفة · v5.0',
     'KNOWLEDGE ENGINEERING WORKSPACE':'مساحة هندسة المعرفة','KNOWLEDGE ENGINEERING':'هندسة المعرفة','WORKSPACE':'مساحة العمل',
     'PERSONAL ENGINEERING WORKSPACE':'مساحة العمل الهندسية الشخصية',
     'Dashboard':'لوحة المعلومات','Knowledge Base':'قاعدة المعرفة','Skills':'المهارات','Experiments':'التجارب',
@@ -37,7 +37,7 @@
     'Intermediate':'متوسط','Advanced':'متقدم','Expert':'خبير','Tags (comma separated)':'الوسوم (مفصولة بفواصل)',
     'Code / Configuration (optional)':'الشيفرة / الإعداد (اختياري)','Code language':'لغة الشيفرة',
     'Plain text / Not specified':'نص عادي / غير محدد','Documentation language':'لغة التوثيق',
-    'Auto detect (Arabic / English)':'كشف تلقائي (العربية / الإنجليزية)','Arabic':'العربية','English':'الإنجليزية','Mixed':'مختلط',
+    'Auto detect (Arabic / English)':'كشف تلقائي (العربية / الإنجليزية)','Arabic':'العربية','English':'الإنجليزية','Mixed':'مختلط','Other':'أخرى',
     'Cancel':'إلغاء','Save record & document':'حفظ السجل والمستند','Record details':'تفاصيل السجل','Move to Trash':'نقل إلى المهملات',
     'Edit':'تعديل','Attach evidence':'إرفاق دليل','Upload evidence':'رفع دليل','File *':'ملف *',
     'Link to record (optional)':'ربط بسجل (اختياري)','No linked record':'لا يوجد سجل مرتبط','Description':'الوصف','Upload file':'رفع ملف',
