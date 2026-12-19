@@ -47,7 +47,7 @@
     let templateDrafts={};
     const selectEl=$('p2TemplateSelect');
     function captureTemplateDraft(){
-      const id=selectEl.value,host=$('p2DynamicFields');
+      const host=$('p2DynamicFields'),id=String(host?.dataset.activeTemplateId||'');
       if(!id||!host)return;
       templateDrafts[id]=Object.fromEntries([...host.querySelectorAll('[data-p2-field]')].map(x=>[x.dataset.p2Field,x.type==='checkbox'?x.checked:x.value]));
     }
