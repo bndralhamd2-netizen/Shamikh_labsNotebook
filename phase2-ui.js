@@ -44,18 +44,26 @@
     fields.dataset.activeTemplateId='';
     grid.prepend(fields);grid.prepend(keywordsWrap);grid.prepend(templateWrap);
     let userPickedTemplate=false;
+    let templateDrafts={};
     const selectEl=$('p2TemplateSelect');
+    function captureTemplateDraft(){
+      const id=selectEl.value,host=$('p2DynamicFields');
+      if(!id||!host)return;
+      templateDrafts[id]=Object.fromEntries([...host.querySelectorAll('[data-p2-field]')].map(x=>[x.dataset.p2Field,x.type==='checkbox'?x.checked:x.value]));
+    }
     selectEl.addEventListener('click',ev=>ev.stopPropagation());
     selectEl.addEventListener('change',ev=>{
       ev.stopPropagation();
+      captureTemplateDraft();
       userPickedTemplate=true;
       const val=selectEl.value;
       const list=window.__shamikhP2Templates||state.templates||[];
       const tpl=val?list.find(t=>t.id===val):null;
-      renderTemplateFields(tpl,{});
+      renderTemplateFields(tpl,val?(templateDrafts[val]||{}):{});
     });
     window.shamikhP2TemplateReset=function(record){
       userPickedTemplate=false;
+      templateDrafts={};
       const isEdit=!!(record&&record.id);
       const list=window.__shamikhP2Templates||state.templates||[];
       selectEl.innerHTML='<option value="">No template</option>'+list.filter(t=>t.status==='active'||(isEdit&&t.id===record.templateId)).map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
