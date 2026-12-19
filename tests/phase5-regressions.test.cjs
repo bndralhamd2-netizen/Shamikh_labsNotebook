@@ -56,7 +56,7 @@ test('navigation hides overlays away from a view and restores its unsaved form s
   const pageTitle={textContent:''},sidebar={classList:classList(['open'])};
   const byId=id=>id==='sidebar'?sidebar:id==='pageTitle'?pageTitle:views.find(v=>v.id===id)||backdrops.find(v=>v.id===id);
   const documentStub={querySelectorAll(selector){if(selector==='.modal-backdrop.open')return backdrops.filter(x=>x.classList.contains('open'));if(selector==='.view')return views;if(selector==='[data-p2-view]')return nav;if(selector==='.nav button')return sidebarNav;return[];},getElementById:byId};
-  const windowStub={scrollY:440,scrollTo({top}){this.scrollY=top;}};
+  const windowStub={scrollY:440,scrollTo(_left,top){this.scrollY=top;}};
   const overlayStates=new Map(),scrollPositions=new Map();
   const setView=new Function('document','$','window','activeViewName','overlayStates','scrollPositions','loadDomains','loadTrash','loadTemplates','requestAnimationFrame',setViewSource+';return setView;')(documentStub,id=>byId(id),windowStub,'dashboard',overlayStates,scrollPositions,()=>{},()=>{},()=>{},fn=>fn());
   setView('domains');
