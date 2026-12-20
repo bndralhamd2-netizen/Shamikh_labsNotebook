@@ -29,3 +29,10 @@ html[data-theme="light"] body{background:#f3f6fb;color:#17243a}html[data-theme="
 #uploadModal #uploadForm>.form-grid{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #uploadModal #uploadForm>.form-actions{flex:0 0 auto;position:sticky;bottom:0;background:#111c30;padding:10px 0}
 
+
+
+
+
+
+.stat-link{appearance:none;display:block}.stat-link:active{transform:translateY(0) scale(.99)}
+html[dir="rtl"] .topbar,html[dir="rtl"] .panel-head,html[dir="rtl"] .modal-head,html[dir="rtl"] .form-actions{direction:rtl}html[dir="rtl"] .nav button{text-align:right}html[dir="rtl"] .nav button.active{box-shadow:inset -3px 0 var(--accent)}html[dir="rtl"] .connection-dot{margin-right:0;margin-left:7px}html[dir="rtl"] .phase2-item,html[dir="rtl"] .phase2-nav,html[dir="rtl"] .toolbar,html[dir="rtl"] .phase2-pagination{direction:rtl}html[dir="rtl"] .stat-link{text-align:right}html[dir="rtl"] pre,html[dir="rtl"] code,html[dir="rtl"] .code-block{direction:ltr;text-align:left;unicode-bidi:plaintext}
